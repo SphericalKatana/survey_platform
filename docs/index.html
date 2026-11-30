@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Платформа для создания и прохождения опросов">
+    <title>Survey Platform — платформа опросов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-content">
+        <h1>Survey Platform</h1>
+        <nav aria-label="Основная навигация">
+            <a href="#home">Главная</a>
+            <a href="#auth">Аккаунт</a>
+            <a href="#surveys">Мои опросы</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>Создавайте собственные опросы</h2>
+            <p>Удобная платформа для создания вопросов и сбора ответов.</p>
+            <a href="#auth" class="button">Начать работу</a>
+        </div>
+    </section>
+
+    <section id="auth" class="auth-section container">
+        <h2>Вход и регистрация</h2>
+
+        <div class="auth-container">
+            <form id="login-form" class="auth-form">
+                <h3>Вход</h3>
+
+                <label for="login-email">Электронная почта</label>
+                <input type="email" id="login-email" autocomplete="email" required>
+
+                <label for="login-password">Пароль</label>
+                <input type="password" id="login-password"
+                       autocomplete="current-password" required>
+
+                <button type="submit" class="button">Войти</button>
+                <p id="login-message" role="status"></p>
+            </form>
+
+            <form id="register-form" class="auth-form">
+                <h3>Регистрация</h3>
+
+                <label for="register-username">Имя пользователя</label>
+                <input type="text" id="register-username"
+                       autocomplete="username" required>
+
+                <label for="register-email">Электронная почта</label>
+                <input type="email" id="register-email"
+                       autocomplete="email" required>
+
+                <label for="register-password">Пароль</label>
+                <input type="password" id="register-password"
+                       autocomplete="new-password" minlength="8" required>
+
+                <button type="submit" class="button">Зарегистрироваться</button>
+                <p id="register-message" role="status"></p>
+            </form>
+        </div>
+    </section>
+
+    <section id="surveys" class="surveys-section container">
+        <h2>Мои опросы</h2>
+        <p id="auth-status">Войдите в аккаунт, чтобы управлять опросами.</p>
+
+        <div id="survey-dashboard" hidden>
+            <div class="survey-header">
+                <h3>Панель управления</h3>
+                <button id="logout-button" class="button button-secondary"
+                        type="button">Выйти</button>
+            </div>
+
+            <form id="survey-form" class="survey-form">
+                <h3>Создать новый опрос</h3>
+
+                <label for="survey-title">Название опроса</label>
+                <input type="text" id="survey-title" required>
+
+                <label for="survey-description">Описание</label>
+                <textarea id="survey-description" rows="3"></textarea>
+
+                <button type="submit" class="button">Создать опрос</button>
+                <p id="survey-message" role="status"></p>
+            </form>
+
+            <div id="survey-list" class="survey-list"></div>
+
+            <section id="survey-details" hidden>
+                <h3 id="details-title">Опрос</h3>
+                <p id="details-description"></p>
+
+                <div id="question-builder" class="question-builder">
+                    <h3>Конструктор вопросов</h3>
+
+                    <form id="question-form">
+                        <label for="question-text">Текст вопроса</label>
+                        <input type="text" id="question-text"
+                               placeholder="Введите вопрос" required>
+
+                        <label for="question-type">Тип вопроса</label>
+                        <select id="question-type">
+                            <option value="single">Один вариант ответа</option>
+                            <option value="multiple">Несколько вариантов ответа</option>
+                            <option value="text">Текстовый ответ</option>
+                        </select>
+
+                        <div id="options-container">
+                            <label for="question-options">
+                                Варианты ответов (каждый с новой строки)
+                            </label>
+                            <textarea id="question-options" rows="4"
+                                      placeholder="Первый вариант&#10;Второй вариант"></textarea>
+                        </div>
+
+                        <button type="submit" class="button">
+                            Добавить вопрос
+                        </button>
+
+                        <p id="question-message" role="status"></p>
+                    </form>
+
+                    <h3>Вопросы опроса</h3>
+                    <div id="questions-list"></div>
+                </div>
+
+                <button id="close-details" type="button"
+                        class="button button-secondary">
+                    Закрыть
+                </button>
+            </section>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>Survey Platform — учебный проект</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

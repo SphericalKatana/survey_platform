@@ -2,11 +2,11 @@
 const { Pool } = require('pg');
 
 const pool = new Pool({
-    user: 'survey_user',
-    host: 'localhost',
-    database: 'survey_platform',
-    password: 'survey_password',
-    port: 5432,
+    user: process.env.DB_USER || 'survey_user',
+    host: process.env.DB_HOST || 'localhost',
+    database: process.env.DB_NAME || 'survey_platform',
+    password: process.env.DB_PASSWORD || 'survey_password',
+    port: Number(process.env.DB_PORT) || 5432,
 });
 
 pool.connect()

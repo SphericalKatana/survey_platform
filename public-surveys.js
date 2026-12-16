@@ -4,7 +4,28 @@ const db = require('./db');
 
 const router = express.Router();
 
-// Получение опроса для прохождения без авторизации
+// Получение списка публичных опросов
+router.get('/surveys', async (req, res) => {
+    try {
+        const result = await db.query(
+            `SELECT id, title, description
+             FROM surveys
+             ORDER BY id DESC`
+        );
+
+        res.json({
+            surveys: result.rows
+        });
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: 'Ошибка при загрузке списка опросов'
+        });
+    }
+});
+
+// Получение конкретного опроса без авторизации
 router.get('/surveys/:surveyId', async (req, res) => {
     try {
         const surveyResult = await db.query(
@@ -49,6 +70,7 @@ router.get('/surveys/:surveyId', async (req, res) => {
         });
     } catch (error) {
         console.error(error);
+
         res.status(500).json({
             message: 'Ошибка сервера'
         });
@@ -65,11 +87,14 @@ router.post('/surveys/:surveyId/submissions', async (req, res) => {
         });
     }
 
-    const client = await db.connect();
+    let client;
 
     try {
+        client = await db.connect();
+
         await client.query('BEGIN');
 
+        // Проверяем существование опроса
         const surveyResult = await client.query(
             'SELECT id FROM surveys WHERE id = $1',
             [req.params.surveyId]
@@ -77,11 +102,13 @@ router.post('/surveys/:surveyId/submissions', async (req, res) => {
 
         if (surveyResult.rows.length === 0) {
             await client.query('ROLLBACK');
+
             return res.status(404).json({
                 message: 'Опрос не найден'
             });
         }
 
+        // Получаем вопросы опроса
         const questionsResult = await client.query(
             `SELECT id, question_type
              FROM questions
@@ -90,17 +117,20 @@ router.post('/surveys/:surveyId/submissions', async (req, res) => {
         );
 
         const questions = questionsResult.rows;
+
         const questionMap = new Map(
             questions.map(question => [question.id, question])
         );
 
         if (answers.length !== questions.length) {
             await client.query('ROLLBACK');
+
             return res.status(400).json({
                 message: 'Ответьте на все вопросы'
             });
         }
 
+        // Создаём запись прохождения опроса
         const submissionResult = await client.query(
             `INSERT INTO submissions (survey_id)
              VALUES ($1)
@@ -109,8 +139,10 @@ router.post('/surveys/:surveyId/submissions', async (req, res) => {
         );
 
         const submissionId = submissionResult.rows[0].id;
+
         const answeredQuestions = new Set();
 
+        // Сохраняем ответы
         for (const answer of answers) {
             const questionId = Number(answer.question_id);
             const question = questionMap.get(questionId);
@@ -121,6 +153,7 @@ router.post('/surveys/:surveyId/submissions', async (req, res) => {
 
             answeredQuestions.add(questionId);
 
+            // Текстовый ответ
             if (question.question_type === 'text') {
                 if (
                     typeof answer.text_answer !== 'string' ||
@@ -133,9 +166,14 @@ router.post('/surveys/:surveyId/submissions', async (req, res) => {
                     `INSERT INTO answers
                         (submission_id, question_id, text_answer)
                      VALUES ($1, $2, $3)`,
-                    [submissionId, questionId, answer.text_answer.trim()]
+                    [
+                        submissionId,
+                        questionId,
+                        answer.text_answer.trim()
+                    ]
                 );
             } else {
+                // Ответ с вариантами
                 const optionIds = answer.option_ids;
 
                 if (!Array.isArray(optionIds) || optionIds.length === 0) {
@@ -149,10 +187,13 @@ router.post('/surveys/:surveyId/submissions', async (req, res) => {
                     throw new Error('Можно выбрать только один вариант');
                 }
 
-                if (new Set(optionIds.map(Number)).size !== optionIds.length) {
+                if (
+                    new Set(optionIds.map(Number)).size !== optionIds.length
+                ) {
                     throw new Error('Обнаружены повторяющиеся варианты');
                 }
 
+                // Создаём запись ответа
                 const answerResult = await client.query(
                     `INSERT INTO answers
                         (submission_id, question_id)
@@ -161,6 +202,7 @@ router.post('/surveys/:surveyId/submissions', async (req, res) => {
                     [submissionId, questionId]
                 );
 
+                // Сохраняем выбранные варианты
                 for (const optionId of optionIds) {
                     const optionResult = await client.query(
                         `SELECT id
@@ -190,14 +232,23 @@ router.post('/surveys/:surveyId/submissions', async (req, res) => {
             submission_id: submissionId
         });
     } catch (error) {
-        await client.query('ROLLBACK');
+        if (client) {
+            try {
+                await client.query('ROLLBACK');
+            } catch (rollbackError) {
+                console.error('Ошибка отката транзакции:', rollbackError);
+            }
+        }
+
         console.error(error);
 
         res.status(400).json({
             message: error.message || 'Ошибка при сохранении ответов'
         });
     } finally {
-        client.release();
+        if (client) {
+            client.release();
+        }
     }
 });
 

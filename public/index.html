@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Платформа для создания и прохождения опросов">
-    <title>Survey Platform — платформа опросов</title>
+    <meta name="description" content="Личная визитка Файзуллина Амаля Рахимовича и проект Survey Platform">
+    <title>Survey Platform — Файзуллин Амаль</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,37 +14,113 @@
     <div class="container header-content">
         <h1>Survey Platform</h1>
         <nav aria-label="Основная навигация">
-            <a href="#home">Главная</a>
+            <a href="#about">Обо мне</a>
+            <a href="#home">Проект</a>
             <a href="#auth">Аккаунт</a>
             <a href="#surveys">Мои опросы</a>
+            <a href="#public-surveys">Публичные опросы</a>
         </nav>
     </div>
 </header>
 
 <main>
+
+    <!-- ЛИЧНАЯ ВИЗИТКА -->
+    <section id="about" class="hero">
+        <div class="container">
+            <p>ЛИЧНАЯ ВИЗИТКА</p>
+
+            <h2>Файзуллин Амаль Рахимович</h2>
+
+            <h3>Студент группы ИКБО-63-24</h3>
+
+            <p>
+                Студент, изучающий информационные технологии
+                и веб-разработку. Представляю свой учебный проект
+                — платформу для создания и прохождения опросов.
+            </p>
+
+            <a href="#home" class="button">Посмотреть проект</a>
+
+            <div class="developer-skills">
+                <h3>Мои навыки</h3>
+
+                <div class="skills-grid">
+                    <div class="skill-card">HTML5</div>
+                    <div class="skill-card">CSS3</div>
+                    <div class="skill-card">JavaScript</div>
+                    <div class="skill-card">Node.js</div>
+                    <div class="skill-card">Express.js</div>
+                    <div class="skill-card">PostgreSQL</div>
+                    <div class="skill-card">Docker</div>
+                    <div class="skill-card">Git и GitHub</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОПИСАНИЕ ПРОЕКТА -->
     <section id="home" class="hero">
         <div class="container">
-            <h2>Создавайте собственные опросы</h2>
-            <p>Удобная платформа для создания вопросов и сбора ответов.</p>
+            <p>УЧЕБНЫЙ ПРОЕКТ</p>
+
+            <h2>Survey Platform</h2>
+
+            <p>
+                Веб-платформа, предназначенная для создания,
+                редактирования и публикации опросов.
+                Пользователи могут регистрироваться, входить
+                в систему, создавать собственные опросы
+                и отвечать на опубликованные вопросы.
+            </p>
+
+            <div class="project-features">
+                <div class="skill-card">
+                    <h3>Создание опросов</h3>
+                    <p>Создание собственных опросов и управление ими.</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Конструктор вопросов</h3>
+                    <p>Текстовые вопросы и варианты ответов.</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Сбор ответов</h3>
+                    <p>Сохранение ответов пользователей в базе данных.</p>
+                </div>
+            </div>
+
+            <h3>Используемые технологии</h3>
+
+            <p>
+                HTML, CSS, JavaScript, Node.js, Express.js,
+                PostgreSQL, JWT, Docker.
+            </p>
+
             <a href="#auth" class="button">Начать работу</a>
         </div>
     </section>
 
+    <!-- АВТОРИЗАЦИЯ -->
     <section id="auth" class="auth-section container">
         <h2>Вход и регистрация</h2>
 
         <div class="auth-container">
+
             <form id="login-form" class="auth-form">
                 <h3>Вход</h3>
 
                 <label for="login-email">Электронная почта</label>
-                <input type="email" id="login-email" autocomplete="email" required>
+                <input type="email" id="login-email"
+                       autocomplete="email" required>
 
                 <label for="login-password">Пароль</label>
                 <input type="password" id="login-password"
                        autocomplete="current-password" required>
 
                 <button type="submit" class="button">Войти</button>
+
                 <p id="login-message" role="status"></p>
             </form>
 
@@ -61,25 +137,74 @@
 
                 <label for="register-password">Пароль</label>
                 <input type="password" id="register-password"
-                       autocomplete="new-password" minlength="8" required>
+                       autocomplete="new-password"
+                       minlength="8" required>
 
-                <button type="submit" class="button">Зарегистрироваться</button>
+                <button type="submit" class="button">
+                    Зарегистрироваться
+                </button>
+
                 <p id="register-message" role="status"></p>
             </form>
+
         </div>
     </section>
 
+    <!-- ЛИЧНЫЙ КАБИНЕТ -->
     <section id="surveys" class="surveys-section container">
         <h2>Мои опросы</h2>
-        <p id="auth-status">Войдите в аккаунт, чтобы управлять опросами.</p>
+
+        <p id="auth-status">
+            Войдите в аккаунт, чтобы управлять опросами.
+        </p>
 
         <div id="survey-dashboard" hidden>
-            <div class="survey-header">
-                <h3>Панель управления</h3>
-                <button id="logout-button" class="button button-secondary"
-                        type="button">Выйти</button>
+
+            <!-- СТАТИСТИКА -->
+            <div class="statistics-section">
+                <h3>Статистика проекта</h3>
+                <p>Основные показатели вашей активности</p>
+
+                <div class="statistics-grid">
+
+                    <div class="stat-card stat-blue">
+                        <span class="stat-icon">📋</span>
+                        <span class="stat-number" id="stat-surveys">0</span>
+                        <span class="stat-label">Мои опросы</span>
+                    </div>
+
+                    <div class="stat-card stat-purple">
+                        <span class="stat-icon">❓</span>
+                        <span class="stat-number" id="stat-questions">0</span>
+                        <span class="stat-label">Вопросы</span>
+                    </div>
+
+                    <div class="stat-card stat-green">
+                        <span class="stat-icon">💬</span>
+                        <span class="stat-number" id="stat-answers">0</span>
+                        <span class="stat-label">Ответы</span>
+                    </div>
+
+                    <div class="stat-card stat-orange">
+                        <span class="stat-icon">🌐</span>
+                        <span class="stat-number" id="stat-public">0</span>
+                        <span class="stat-label">Публичные опросы</span>
+                    </div>
+
+                </div>
             </div>
 
+            <div class="survey-header">
+                <h3>Панель управления</h3>
+
+                <button id="logout-button"
+                        class="button button-secondary"
+                        type="button">
+                    Выйти
+                </button>
+            </div>
+
+            <!-- СОЗДАНИЕ ОПРОСА -->
             <form id="survey-form" class="survey-form">
                 <h3>Создать новый опрос</h3>
 
@@ -89,14 +214,20 @@
                 <label for="survey-description">Описание</label>
                 <textarea id="survey-description" rows="3"></textarea>
 
-                <button type="submit" class="button">Создать опрос</button>
+                <button type="submit" class="button">
+                    Создать опрос
+                </button>
+
                 <p id="survey-message" role="status"></p>
             </form>
 
+            <!-- СПИСОК СОБСТВЕННЫХ ОПРОСОВ -->
             <div id="survey-list" class="survey-list"></div>
 
+            <!-- КОНСТРУКТОР ВОПРОСОВ -->
             <section id="survey-details" hidden>
                 <h3 id="details-title">Опрос</h3>
+
                 <p id="details-description"></p>
 
                 <div id="question-builder" class="question-builder">
@@ -104,21 +235,33 @@
 
                     <form id="question-form">
                         <label for="question-text">Текст вопроса</label>
+
                         <input type="text" id="question-text"
                                placeholder="Введите вопрос" required>
 
                         <label for="question-type">Тип вопроса</label>
+
                         <select id="question-type">
-                            <option value="single">Один вариант ответа</option>
-                            <option value="multiple">Несколько вариантов ответа</option>
-                            <option value="text">Текстовый ответ</option>
+                            <option value="single">
+                                Один вариант ответа
+                            </option>
+
+                            <option value="multiple">
+                                Несколько вариантов ответа
+                            </option>
+
+                            <option value="text">
+                                Текстовый ответ
+                            </option>
                         </select>
 
                         <div id="options-container">
                             <label for="question-options">
                                 Варианты ответов (каждый с новой строки)
                             </label>
-                            <textarea id="question-options" rows="4"
+
+                            <textarea id="question-options"
+                                      rows="4"
                                       placeholder="Первый вариант&#10;Второй вариант"></textarea>
                         </div>
 
@@ -130,24 +273,59 @@
                     </form>
 
                     <h3>Вопросы опроса</h3>
+
                     <div id="questions-list"></div>
                 </div>
 
-                <button id="close-details" type="button"
+                <button id="close-details"
+                        type="button"
                         class="button button-secondary">
                     Закрыть
                 </button>
             </section>
+
         </div>
     </section>
+
+    <!-- ПУБЛИЧНЫЕ ОПРОСЫ -->
+    <section id="public-surveys" class="surveys-section container">
+        <h2>Публичные опросы</h2>
+
+        <p>
+            Выберите доступный опрос и поделитесь своим мнением.
+        </p>
+
+        <div id="public-surveys-list"></div>
+
+        <div id="public-survey-player" hidden>
+            <h3 id="public-survey-title"></h3>
+
+            <p id="public-survey-description"></p>
+
+            <form id="public-survey-form">
+                <div id="public-questions-list"></div>
+
+                <button type="submit" class="button">
+                    Отправить ответы
+                </button>
+            </form>
+
+            <p id="public-survey-message" role="status"></p>
+        </div>
+    </section>
+
 </main>
 
+<!-- ПОДВАЛ -->
 <footer class="site-footer">
     <div class="container">
+        <p>Файзуллин Амаль Рахимович</p>
+        <p>Студент группы ИКБО-63-24</p>
         <p>Survey Platform — учебный проект</p>
     </div>
 </footer>
 
 <script src="script.js"></script>
+
 </body>
 </html>

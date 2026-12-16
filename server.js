@@ -8,6 +8,7 @@ const authenticateToken = require('./middleware');
 const surveyRoutes = require('./surveys');
 const questionRoutes = require('./questions');
 const publicSurveyRoutes = require('./public-surveys');
+const statisticsRoutes = require('./statistics');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -19,6 +20,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/surveys', surveyRoutes);
 app.use('/api/questions', questionRoutes);
 app.use('/api/public', publicSurveyRoutes);
+app.use('/api/statistics', statisticsRoutes);
 
 app.get('/api/health', async (req, res) => {
     try {
